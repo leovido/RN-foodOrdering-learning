@@ -1,5 +1,6 @@
 import type { Product } from "@/types";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Link } from "expo-router";
+import { Image, Pressable, StyleSheet, Text } from "react-native";
 
 type ProductListItemProps = {
 	product: Product;
@@ -10,24 +11,28 @@ export const defaultPizzaImage =
 
 const ProductListItem = ({ product }: ProductListItemProps) => {
 	return (
-		<View style={styles.container}>
-			<Image
-				source={{ uri: product.image || defaultPizzaImage }}
-				style={styles.image}
-			/>
+		<Link href={`/menu/${product.id}`} asChild>
+			<Pressable style={styles.container}>
+				<Image
+					source={{ uri: product.image || defaultPizzaImage }}
+					style={styles.image}
+					resizeMode="contain"
+				/>
 
-			<Text style={styles.title}>{product.name}</Text>
-			<Text style={styles.price}>${product.price}</Text>
-		</View>
+				<Text style={styles.title}>{product.name}</Text>
+				<Text style={styles.price}>${product.price}</Text>
+			</Pressable>
+		</Link>
 	);
 };
 
 const styles = StyleSheet.create({
 	container: {
+		flex: 1,
 		backgroundColor: "white",
 		padding: 10,
 		borderRadius: 20,
-		margin: 10,
+		maxWidth: "50%",
 	},
 	image: {
 		width: "100%",
